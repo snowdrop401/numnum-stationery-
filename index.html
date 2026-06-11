@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Numnum Stationery – Toko Alat Tulis Kantor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #1B3A6B;
+      --blue:   #2563EB;
+      --sky:    #EFF6FF;
+      --yellow: #FCD34D;
+      --amber:  #F59E0B;
+      --white:  #FFFFFF;
+      --gray:   #6B7280;
+      --light:  #F8FAFC;
+      --text:   #1E293B;
+      --border: #E2E8F0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito Sans', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--white);
+      border-bottom: 2px solid var(--yellow);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900; font-size: 1.5rem;
+      color: var(--navy); text-decoration: none;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .logo span { color: var(--blue); }
+    .logo-dot {
+      width: 10px; height: 10px;
+      background: var(--yellow); border-radius: 50%;
+      display: inline-block;
+    }
+
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--text);
+      font-weight: 600; font-size: 0.9rem;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--blue); }
+
+    .nav-cta {
+      background: var(--blue); color: var(--white);
+      padding: 9px 20px; border-radius: 8px;
+      font-weight: 700; font-size: 0.88rem;
+      text-decoration: none; transition: background .2s;
+    }
+    .nav-cta:hover { background: var(--navy); }
+
+    /* ── HERO ── */
+    #hero {
+      background: var(--sky);
+      padding: 72px 5% 64px;
+      display: flex; align-items: center;
+      gap: 48px; flex-wrap: wrap;
+    }
+
+    .hero-text { flex: 1; min-width: 280px; }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--yellow); color: var(--navy);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800; font-size: 0.78rem;
+      letter-spacing: .08em; text-transform: uppercase;
+      padding: 5px 12px; border-radius: 20px;
+      margin-bottom: 18px;
+    }
+
+    .hero-text h1 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900; font-size: clamp(2rem, 5vw, 3.2rem);
+      color: var(--navy); line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .hero-text h1 span { color: var(--blue); }
+
+    .hero-text p {
+      color: var(--gray); font-size: 1.05rem;
+      max-width: 460px; margin-bottom: 28px;
+    }
+
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--blue); color: var(--white);
+      padding: 12px 28px; border-radius: 10px;
+      font-weight: 700; font-size: 0.95rem;
+      text-decoration: none; transition: background .2s;
+    }
+    .btn-primary:hover { background: var(--navy); }
+
+    .btn-secondary {
+      background: var(--white); color: var(--navy);
+      padding: 12px 28px; border-radius: 10px;
+      border: 2px solid var(--navy);
+      font-weight: 700; font-size: 0.95rem;
+      text-decoration: none; transition: .2s;
+    }
+    .btn-secondary:hover { background: var(--navy); color: var(--white); }
+
+    /* Hero illustration */
+    .hero-visual {
+      flex: 1; min-width: 260px; max-width: 420px;
+      display: flex; justify-content: center;
+    }
+
+    .hero-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 8px 32px rgba(37,99,235,.12);
+      text-align: center;
+      width: 100%;
+    }
+
+    .hero-icon { font-size: 5rem; margin-bottom: 12px; }
+
+    .hero-card h3 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800; color: var(--navy);
+      font-size: 1.1rem; margin-bottom: 6px;
+    }
+
+    .hero-card p { color: var(--gray); font-size: 0.9rem; }
+
+    .stat-row {
+      display: flex; gap: 24px; margin-top: 20px;
+      justify-content: center;
+    }
+    .stat { text-align: center; }
+    .stat strong {
+      display: block;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900; font-size: 1.4rem;
+      color: var(--blue);
+    }
+    .stat span { font-size: 0.78rem; color: var(--gray); }
+
+    /* ── SECTIONS ── */
+    section { padding: 64px 5%; }
+    .section-label {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800; font-size: 0.78rem;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--blue); margin-bottom: 8px;
+    }
+    h2 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900; font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      color: var(--navy); margin-bottom: 12px;
+    }
+    .section-sub { color: var(--gray); max-width: 500px; margin-bottom: 40px; }
+
+    /* ── KATEGORI ── */
+    #kategori { background: var(--white); }
+
+    .kategori-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 16px;
+    }
+
+    .kategori-card {
+      background: var(--sky);
+      border-radius: 14px; padding: 24px 16px;
+      text-align: center; text-decoration: none;
+      color: var(--text); transition: transform .2s, box-shadow .2s;
+      border: 2px solid transparent;
+    }
+    .kategori-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--blue);
+      box-shadow: 0 6px 20px rgba(37,99,235,.12);
+    }
+    .kategori-card .icon { font-size: 2.4rem; margin-bottom: 10px; }
+    .kategori-card h4 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800; font-size: 0.9rem;
+      color: var(--navy);
+    }
+
+    /* ── PRODUK ── */
+    #produk { background: var(--light); }
+
+    .produk-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .produk-card {
+      background: var(--white);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: box-shadow .2s, transform .2s;
+    }
+    .produk-card:hover {
+      box-shadow: 0 8px 24px rgba(0,0,0,.08);
+      transform: translateY(-4px);
+    }
+
+    .produk-img {
+      height: 150px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+      background: var(--sky);
+    }
+
+    .produk-body { padding: 16px; }
+
+    .badge-row { display: flex; gap: 6px; margin-bottom: 8px; }
+    .badge {
+      font-size: 0.7rem; font-weight: 700; padding: 3px 8px;
+      border-radius: 20px;
+    }
+    .badge-blue  { background: #DBEAFE; color: var(--blue); }
+    .badge-yellow { background: #FEF3C7; color: #92400E; }
+    .badge-red   { background: #FEE2E2; color: #B91C1C; }
+
+    .produk-body h4 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800; color: var(--navy);
+      font-size: 0.95rem; margin-bottom: 4px;
+    }
+    .produk-body .merek { font-size: 0.8rem; color: var(--gray); margin-bottom: 8px; }
+    .produk-body .harga {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900; font-size: 1.05rem;
+      color: var(--blue); margin-bottom: 12px;
+    }
+
+    .btn-pesan {
+      display: block; width: 100%; text-align: center;
+      background: var(--yellow); color: var(--navy);
+      padding: 9px; border-radius: 8px;
+      font-weight: 800; font-size: 0.85rem;
+      text-decoration: none; transition: background .2s;
+    }
+    .btn-pesan:hover { background: var(--amber); }
+
+    /* ── LAYANAN ── */
+    #layanan { background: var(--white); }
+
+    .layanan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .layanan-card {
+      padding: 28px 20px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      transition: border-color .2s;
+    }
+    .layanan-card:hover { border-color: var(--blue); }
+    .layanan-card .icon { font-size: 2rem; margin-bottom: 12px; }
+    .layanan-card h4 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800; color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .layanan-card p { color: var(--gray); font-size: 0.88rem; }
+
+    /* ── KONTAK ── */
+    #kontak {
+      background: var(--navy);
+      text-align: center;
+    }
+    #kontak h2 { color: var(--white); }
+    #kontak .section-label { color: var(--yellow); }
+    #kontak .section-sub { color: #94A3B8; margin: 0 auto 32px; }
+
+    .kontak-box {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 16px;
+      max-width: 480px; margin: 0 auto;
+      padding: 36px 32px;
+    }
+
+    .kontak-info { display: flex; flex-direction: column; gap: 14px; margin-bottom: 28px; }
+
+    .kontak-row {
+      display: flex; align-items: center; gap: 12px;
+      color: #CBD5E1; font-size: 0.92rem;
+    }
+    .kontak-row .icon { font-size: 1.2rem; }
+
+    .btn-wa {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #25D366; color: var(--white);
+      padding: 13px 32px; border-radius: 10px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800; font-size: 1rem;
+      text-decoration: none; transition: opacity .2s;
+    }
+    .btn-wa:hover { opacity: .88; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0F1F3D;
+      color: #64748B;
+      text-align: center;
+      padding: 24px 5%;
+      font-size: 0.85rem;
+    }
+    footer span { color: #94A3B8; font-weight: 600; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      nav .nav-links { display: none; }
+      #hero { flex-direction: column; padding: 48px 5% 40px; }
+      .hero-visual { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="logo">
+    <span>Numnum</span> Stationery <div class="logo-dot"></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#kategori">Kategori</a></li>
+    <li><a href="#produk">Produk</a></li>
+    <li><a href="#layanan">Layanan</a></li>
+    <li><a href="#kontak">Kontak</a></li>
+  </ul>
+  <a href="https://wa.me/6285608994701" class="nav-cta">Pesan via WA</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-text">
+    <div class="hero-badge">✏️ Toko ATK Terpercaya</div>
+    <h1>Lengkapi<br /><span>Kebutuhan Kantor</span><br />& Sekolahmu</h1>
+    <p>Dari pulpen hingga printer — semua ada di Numnum Stationery. Harga bersahabat, produk berkualitas, pengiriman cepat.</p>
+    <div class="hero-btns">
+      <a href="#produk" class="btn-primary">Lihat Produk</a>
+      <a href="#kontak" class="btn-secondary">Hubungi Kami</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="hero-icon">🗂️</div>
+      <h3>Numnum Stationery</h3>
+      <p>Suplai lengkap untuk kantor, sekolah, dan usahamu</p>
+      <div class="stat-row">
+        <div class="stat"><strong>500+</strong><span>Produk</span></div>
+        <div class="stat"><strong>5★</strong><span>Rating</span></div>
+        <div class="stat"><strong>1 Hari</strong><span>Kirim</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KATEGORI -->
+<section id="kategori">
+  <div class="section-label">✦ Jelajahi</div>
+  <h2>Kategori Produk</h2>
+  <p class="section-sub">Temukan semua yang kamu butuhkan dalam satu toko.</p>
+
+  <div class="kategori-grid">
+    <a href="#produk" class="kategori-card">
+      <div class="icon">✏️</div>
+      <h4>Alat Tulis</h4>
+    </a>
+    <a href="#produk" class="kategori-card">
+      <div class="icon">📋</div>
+      <h4>Kertas & Block Note</h4>
+    </a>
+    <a href="#produk" class="kategori-card">
+      <div class="icon">📎</div>
+      <h4>Perlengkapan Meja</h4>
+    </a>
+    <a href="#produk" class="kategori-card">
+      <div class="icon">🗂️</div>
+      <h4>Arsip & Ordner</h4>
+    </a>
+    <a href="#produk" class="kategori-card">
+      <div class="icon">🖨️</div>
+      <h4>Printer & Tinta</h4>
+    </a>
+    <a href="#produk" class="kategori-card">
+      <div class="icon">✂️</div>
+      <h4>Gunting & Cutter</h4>
+    </a>
+    <a href="#produk" class="kategori-card">
+      <div class="icon">📌</div>
+      <h4>Papan & Aksesori</h4>
+    </a>
+    <a href="#produk" class="kategori-card">
+      <div class="icon">🎒</div>
+      <h4>Tas & Organizer</h4>
+    </a>
+  </div>
+</section>
+
+<!-- PRODUK -->
+<section id="produk">
+  <div class="section-label">✦ Terlaris</div>
+  <h2>Produk Unggulan</h2>
+  <p class="section-sub">Pilihan terbaik yang paling sering dipesan pelanggan kami.</p>
+
+  <div class="produk-grid">
+
+    <div class="produk-card">
+      <div class="produk-img">✒️</div>
+      <div class="produk-body">
+        <div class="badge-row">
+          <span class="badge badge-yellow">Best Seller</span>
+        </div>
+        <h4>Pulpen Gel 0.5mm</h4>
+        <p class="merek">Pilot / Zebra · Box isi 12</p>
+        <p class="harga">Rp 45.000</p>
+        <a href="https://wa.me/6285608994701?text=Halo%2C%20saya%20mau%20pesan%20Pulpen%20Gel" class="btn-pesan">💬 Pesan Sekarang</a>
+      </div>
+    </div>
+
+    <div class="produk-card">
+      <div class="produk-img">📓</div>
+      <div class="produk-body">
+        <div class="badge-row">
+          <span class="badge badge-blue">Populer</span>
+        </div>
+        <h4>Buku Tulis A5 100 Lembar</h4>
+        <p class="merek">Sinar Dunia · Pack 5 pcs</p>
+        <p class="harga">Rp 38.000</p>
+        <a href="https://wa.me/6285608994701?text=Halo%2C%20saya%20mau%20pesan%20Buku%20Tulis%20A5" class="btn-pesan">💬 Pesan Sekarang</a>
+      </div>
+    </div>
+
+    <div class="produk-card">
+      <div class="produk-img">🖇️</div>
+      <div class="produk-body">
+        <div class="badge-row">
+          <span class="badge badge-blue">Stok Terbatas</span>
+        </div>
+        <h4>Stapler + Isi 1000 buah</h4>
+        <p class="merek">Kenko · Paket Hemat</p>
+        <p class="harga">Rp 29.000</p>
+        <a href="https://wa.me/6285608994701?text=Halo%2C%20saya%20mau%20pesan%20Stapler" class="btn-pesan">💬 Pesan Sekarang</a>
+      </div>
+    </div>
+
+    <div class="produk-card">
+      <div class="produk-img">📂</div>
+      <div class="produk-body">
+        <div class="badge-row">
+          <span class="badge badge-yellow">Best Seller</span>
+        </div>
+        <h4>Map Plastik Snelhechter</h4>
+        <p class="merek">Bantex · Pack 10 pcs</p>
+        <p class="harga">Rp 32.000</p>
+        <a href="https://wa.me/6285608994701?text=Halo%2C%20saya%20mau%20pesan%20Map%20Plastik" class="btn-pesan">💬 Pesan Sekarang</a>
+      </div>
+    </div>
+
+    <div class="produk-card">
+      <div class="produk-img">🖍️</div>
+      <div class="produk-body">
+        <div class="badge-row">
+          <span class="badge badge-red">Promo</span>
+        </div>
+        <h4>Spidol Whiteboard 8 Warna</h4>
+        <p class="merek">Snowman · Set Lengkap</p>
+        <p class="harga">Rp 52.000</p>
+        <a href="https://wa.me/6285608994701?text=Halo%2C%20saya%20mau%20pesan%20Spidol%20Whiteboard" class="btn-pesan">💬 Pesan Sekarang</a>
+      </div>
+    </div>
+
+    <div class="produk-card">
+      <div class="produk-img">📏</div>
+      <div class="produk-body">
+        <div class="badge-row">
+          <span class="badge badge-blue">Populer</span>
+        </div>
+        <h4>Set Penggaris Segitiga</h4>
+        <p class="merek">Joyko · 30cm + 45°/60°</p>
+        <p class="harga">Rp 12.000</p>
+        <a href="https://wa.me/6285608994701?text=Halo%2C%20saya%20mau%20pesan%20Penggaris%20Segitiga" class="btn-pesan">💬 Pesan Sekarang</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- LAYANAN -->
+<section id="layanan">
+  <div class="section-label">✦ Keunggulan Kami</div>
+  <h2>Mengapa Numnum?</h2>
+  <p class="section-sub">Kami hadir untuk memudahkan kebutuhan ATK Anda, dari individu hingga perusahaan.</p>
+
+  <div class="layanan-grid">
+    <div class="layanan-card">
+      <div class="icon">📦</div>
+      <h4>Kemasan Aman</h4>
+      <p>Setiap produk dikemas dengan teliti agar tiba dalam kondisi sempurna.</p>
+    </div>
+    <div class="layanan-card">
+      <div class="icon">🚚</div>
+      <h4>Pengiriman Cepat</h4>
+      <p>Order hari ini, kirim hari ini. Melayani seluruh Indonesia via ekspedisi terpercaya.</p>
+    </div>
+    <div class="layanan-card">
+      <div class="icon">🏷️</div>
+      <h4>Harga Grosir</h4>
+      <p>Harga spesial untuk pembelian partai besar. Cocok untuk kantor, sekolah, dan reseller.</p>
+    </div>
+    <div class="layanan-card">
+      <div class="icon">💬</div>
+      <h4>Konsultasi Gratis</h4>
+      <p>Tim kami siap membantu memilih produk terbaik sesuai kebutuhan dan anggaran Anda.</p>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAK -->
+<section id="kontak">
+  <div class="section-label">✦ Hubungi Kami</div>
+  <h2>Siap Pesan?</h2>
+  <p class="section-sub">Chat langsung via WhatsApp untuk info stok, harga, dan pemesanan.</p>
+
+  <div class="kontak-box">
+    <div class="kontak-info">
+      <div class="kontak-row">
+        <span class="icon">📱</span>
+        <span>+62 856-0899-4701</span>
+      </div>
+      <div class="kontak-row">
+        <span class="icon">📍</span>
+        <span>Jl. Kunir No.53, Pd. Cabe Udik</span>
+      </div>
+      <div class="kontak-row">
+        <span class="icon">🕐</span>
+        <span>Senin–Sabtu, 08.00–17.00 WIB</span>
+      </div>
+      <div class="kontak-row">
+        <span class="icon">📧</span>
+        <span>numnum.stationery@gmail.com</span>
+      </div>
+    </div>
+    <a href="https://wa.me/6285608994701" class="btn-wa">
+      💬 Chat WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>Numnum Stationery</span> &nbsp;·&nbsp; © 2024 All rights reserved &nbsp;·&nbsp; Jakarta, Indonesia
+</footer>
+
+</body>
+</html>
